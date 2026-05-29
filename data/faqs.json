@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "question": "What are the college admission requirements?",
+    "answer": "To be admitted to our college, you need: 1) High school diploma or equivalent, 2) SAT/ACT scores, 3) Completed application form, 4) Letters of recommendation, 5) Personal essay. Please visit the admissions office for more details.",
+    "category": "Admissions"
+  },
+  {
+    "id": 2,
+    "question": "What is the tuition fee?",
+    "answer": "Annual tuition fees are $30,000 for domestic students and $45,000 for international students. This may vary based on your program. Please contact the finance office for detailed information.",
+    "category": "Finance"
+  },
+  {
+    "id": 3,
+    "question": "How do I apply for financial aid?",
+    "answer": "You can apply for financial aid by: 1) Filling out the FAFSA form, 2) Submitting required documents to the financial aid office, 3) Meeting the application deadline. Visit our financial aid office or website for more information.",
+    "category": "Finance"
+  },
+  {
+    "id": 4,
+    "question": "What are the campus facilities?",
+    "answer": "Our campus includes: 1) Modern library with digital resources, 2) Science laboratories, 3) Computer labs, 4) Sports complex, 5) Student center, 6) Cafeteria, 7) Residence halls. Tour the campus to see all facilities!",
+    "category": "Campus"
+  },
+  {
+    "id": 5,
+    "question": "What is the academic calendar?",
+    "answer": "Academic year typically runs from August to May with two semesters: Fall semester (August-December) and Spring semester (January-May). There's also a summer session. Check the registrar's office for exact dates.",
+    "category": "Academics"
+  },
+  {
+    "id": 6,
+    "question": "How do I declare a major?",
+    "answer": "To declare a major: 1) Complete core requirements in your first year, 2) Meet with your academic advisor, 3) Submit declaration form to the department, 4) You can change your major anytime before graduation. Visit the academic advising office.",
+    "category": "Academics"
+  },
+  {
+    "id": 7,
+    "question": "What are the housing options?",
+    "answer": "We offer: 1) On-campus residence halls (required for first-year students), 2) Off-campus housing assistance, 3) Fraternity/Sorority houses, 4) Graduate student housing. Apply through the housing office by the deadline.",
+    "category": "Housing"
+  },
+  {
+    "id": 8,
+    "question": "How do I get involved in campus activities?",
+    "answer": "There are over 100 student organizations! Attend the student activities fair at the beginning of each semester or visit the student center. You can also start your own organization with at least 5 members.",
+    "category": "Student Life"
+  }
+]

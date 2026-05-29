@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+
+{% block title %}Chat - College FAQ Chatbot{% endblock %}
+
+{% block content %}
+<div class="chat-container">
+    <div class="chat-header">
+        <h2>Welcome to College FAQ Chatbot</h2>
+        <p>Ask any questions about our college!</p>
+    </div>
+    
+    <div class="chat-box">
+        <div id="chat-messages" class="chat-messages">
+            <div class="message bot-message">
+                <div class="message-content">
+                    👋 Hello! I'm your College FAQ Bot. How can I help you today?
+                </div>
+                <span class="timestamp">Now</span>
+            </div>
+        </div>
+        
+        <div class="chat-input-area">
+            <form id="chat-form" onsubmit="sendMessage(event)">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="user-input" 
+                        placeholder="Ask a question about the college..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="send-btn">Send</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="suggested-questions">
+        <p>Quick questions:</p>
+        <button onclick="askQuestion('What are the admission requirements?')" class="quick-btn">📝 Admissions</button>
+        <button onclick="askQuestion('What is the tuition fee?')" class="quick-btn">💰 Tuition</button>
+        <button onclick="askQuestion('What are the campus facilities?')" class="quick-btn">🏫 Facilities</button>
+        <button onclick="askQuestion('How do I get involved in campus activities?')" class="quick-btn">🎉 Activities</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function sendMessage(event) {
+    event.preventDefault();
+    
+    const userInput = document.getElementById('user-input').value.trim();
+    if (!userInput) return;
+    
+    // Display user message
+    addMessage(userInput, 'user');
+    document.getElementById('user-input').value = '';
+    
+    // Show loading state
+    addLoadingMessage();
+    
+    // Send to server
+    fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({message: userInput})
+    })
+    .then(response => response.json())
+    .then(data => {
+        removeLoadingMessage();
+        if (data.status === 'success') {
+            addMessage(data.message, 'bot');
+        } else {
+            addMessage('Sorry, I encountered an error. Please try again.', 'bot');
+        }
+    })
+    .catch(error => {
+        removeLoadingMessage();
+        addMessage('Network error. Please try again.', 'bot');
+    });
+}
+
+function addMessage(text, sender) {
+    const messagesDiv = document.getElementById('chat-messages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}-message`;
+    
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'message-content';
+    contentDiv.textContent = text;
+    
+    const timestamp = document.createElement('span');
+    timestamp.className = 'timestamp';
+    timestamp.textContent = new Date().toLocaleTimeString();
+    
+    messageDiv.appendChild(contentDiv);
+    messageDiv.appendChild(timestamp);
+    messagesDiv.appendChild(messageDiv);
+    
+    // Scroll to bottom
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+function addLoadingMessage() {
+    const messagesDiv = document.getElementById('chat-messages');
+    const loadingDiv = document.createElement('div');
+    loadingDiv.id = 'loading-message';
+    loadingDiv.className = 'message bot-message';
+    loadingDiv.innerHTML = '<div class="message-content"><span class="typing">🤖 Typing...</span></div>';
+    messagesDiv.appendChild(loadingDiv);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+}
+
+function removeLoadingMessage() {
+    const loadingMsg = document.getElementById('loading-message');
+    if (loadingMsg) loadingMsg.remove();
+}
+
+function askQuestion(question) {
+    document.getElementById('user-input').value = question;
+    document.getElementById('chat-form').onsubmit(new Event('submit'));
+}
+</script>
+{% endblock %}
